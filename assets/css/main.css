@@ -3950,19 +3950,15 @@ input, select, textarea {
 			opacity: 1;
 			visibility: visible;
 		}
-/* Week 3, Week 4 and Week 5 image layout */
-#main .spotlights > section.week3 > .image,
-#main .spotlights > section.week4 > .image,
-#main .spotlights > section.week5 > .image {
+/* Weekly reflection image layout: each week's image fills the full height of its text */
+#main .spotlights > section[id^="week"] > .image {
     position: relative;
     align-self: stretch;
     height: auto;
     min-height: 100%;
 }
 
-#main .spotlights > section.week3 > .image img,
-#main .spotlights > section.week4 > .image img,
-#main .spotlights > section.week5 > .image img {
+#main .spotlights > section[id^="week"] > .image img {
     position: absolute;
     top: 0;
     left: 0;
@@ -3970,3 +3966,166 @@ input, select, textarea {
     height: 100%;
     object-fit: cover;
 }
+/* Anchor jumps from the home page: keep each week below the fixed header */
+	#week2 { scroll-margin-top: 6em; }
+	.spotlights > section[id^="week"] { scroll-margin-top: 3.25em; }
+
+/* A week with no side image: text spans the full width */
+	#main .spotlights > section.no-image > .content {
+		width: 100%;
+		align-items: center;
+		padding: 4em 3em 2em 3em;
+	}
+	@media screen and (max-width: 736px) {
+		#main .spotlights > section.no-image > .content { padding: 3em 1.5em 1em 1.5em; }
+	}
+
+/* Full-width figures inside a week's text */
+	.week-figure { margin: 0 0 2em 0; }
+		.week-figure img { display: block; width: 100%; height: auto; border-radius: 4px; }
+		.week-figure figcaption { font-size: 0.8em; line-height: 1.4; margin-top: 0.5em; }
+
+/* A week with a photo and a video in the side column instead of a cover image */
+	#main .spotlights > section > .side-media {
+		display: flex;
+		gap: 1em;
+		align-self: center;
+		align-items: flex-start;
+		padding: 3em;
+		width: 30%;
+	}
+		#main .spotlights > section > .side-media figure { flex: 1; min-width: 0; margin: 0; }
+		#main .spotlights > section > .side-media img,
+		#main .spotlights > section > .side-media video { display: block; width: 100%; height: auto; border-radius: 4px; }
+		#main .spotlights > section > .side-media figcaption { font-size: 0.8em; line-height: 1.4; margin-top: 0.5em; }
+	@media screen and (max-width: 1680px) {
+		#main .spotlights > section > .side-media { width: 40%; }
+	}
+	@media screen and (max-width: 1280px) {
+		#main .spotlights > section > .side-media { width: 45%; padding: 3em 1.5em 3em 3em; }
+	}
+	@media screen and (max-width: 980px) {
+		#main .spotlights > section > .side-media { width: 100%; padding: 3em 3em 0 3em; }
+	}
+	@media screen and (max-width: 736px) {
+		#main .spotlights > section > .side-media { padding: 3em 1.5em 0 1.5em; }
+	}
+
+/* Week 6: six screenshots in the side column, 3 per row (2 per row on phones) */
+	#main .spotlights > section > .side-media.grid-3 {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1em;
+	}
+	@media screen and (min-width: 1281px) {
+		#main .spotlights > section > .side-media.grid-3 { width: 50%; }
+		#main .spotlights > section > .side-media.grid-3 + .content { width: 50%; }
+	}
+	@media screen and (max-width: 736px) {
+		#main .spotlights > section > .side-media.grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	}
+
+/* Lightbox: enlarged image view (see assets/js/lightbox.js) */
+	a.lightbox { display: block; cursor: zoom-in; border-bottom: 0; }
+		a.lightbox img { transition: opacity 0.2s ease; }
+		a.lightbox:hover img { opacity: 0.85; }
+	html.lightbox-lock, html.lightbox-lock body { overflow: hidden; }
+	.lightbox-overlay {
+		display: none;
+		position: fixed;
+		inset: 0;
+		z-index: 20000;
+		background: rgba(20, 23, 38, 0.95);
+		align-items: center;
+		justify-content: center;
+		padding: 2em 4.5em;
+	}
+		.lightbox-overlay.is-open { display: flex; }
+		.lightbox-figure {
+			margin: 0;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			width: 100%;
+			height: 100%;
+		}
+		.lightbox-img {
+			display: block;
+			max-width: 100%;
+			max-height: calc(100% - 2.5em);
+			width: auto;
+			height: auto;
+			border-radius: 4px;
+			box-shadow: 0 0 2em rgba(0, 0, 0, 0.5);
+		}
+		.lightbox-caption { margin-top: 0.75em; font-size: 0.9em; text-align: center; }
+		.lightbox-overlay button {
+			position: absolute;
+			background: transparent;
+			border: 0;
+			box-shadow: none;
+			color: #ffffff;
+			cursor: pointer;
+			font-size: 2.5em;
+			line-height: 1;
+			height: auto;
+			padding: 0.25em 0.4em;
+			opacity: 0.75;
+		}
+			.lightbox-overlay button:hover { opacity: 1; background: transparent; }
+		.lightbox-close { top: 0.25em; right: 0.25em; }
+		.lightbox-prev { left: 0.25em; top: 50%; transform: translateY(-50%); }
+		.lightbox-next { right: 0.25em; top: 50%; transform: translateY(-50%); }
+	@media screen and (max-width: 736px) {
+		.lightbox-overlay { padding: 3.5em 2.5em 2em 2.5em; }
+		.lightbox-overlay button { font-size: 2em; }
+	}
+
+/* Lightbox translation panel (Week 6) */
+	.lightbox-panel { display: none; }
+	.lightbox-overlay.has-panel { gap: 2em; }
+		.lightbox-overlay.has-panel .lightbox-figure { flex: 1 1 auto; min-width: 0; width: auto; }
+		.lightbox-overlay.has-panel .lightbox-panel {
+			display: block;
+			flex: 0 0 30em;
+			max-width: 45%;
+			max-height: 100%;
+			overflow-y: auto;
+			background: rgba(255, 255, 255, 0.06);
+			border-radius: 4px;
+			padding: 1.5em;
+			font-size: 0.85em;
+			line-height: 1.5;
+		}
+		.lightbox-panel h4 { margin: 0 0 1em 0; }
+		.lightbox-panel .tr-title {
+			margin: 1.25em 0 0.4em 0;
+			font-weight: 600;
+			letter-spacing: 0.1em;
+			text-transform: uppercase;
+			font-size: 0.75em;
+			opacity: 0.7;
+		}
+		.lightbox-panel .tr-title:first-of-type { margin-top: 0; }
+		.lightbox-panel table { margin: 0 0 1em 0; width: 100%; }
+		.lightbox-panel table tbody tr { background: transparent; border: 0; border-bottom: 1px solid rgba(212, 212, 255, 0.1); }
+		.lightbox-panel table td, .lightbox-panel table th { padding: 0.4em 0.5em; vertical-align: top; line-height: 1.45; }
+		.lightbox-panel .tr-list td:first-child { white-space: nowrap; padding-left: 0; opacity: 0.75; }
+		.lightbox-panel .tr-table th { font-size: 0.85em; text-align: left; border-bottom: 1px solid rgba(212, 212, 255, 0.3); }
+		.lightbox-panel .tr-table td, .lightbox-panel .tr-table th { width: 33.33%; }
+		.lightbox-panel .tr-table [lang="zh"] { opacity: 0.75; }
+		.lightbox-panel .tr-note { font-size: 0.85em; opacity: 0.7; margin: 0; }
+	@media screen and (max-width: 980px) {
+		.lightbox-overlay.has-panel {
+			flex-direction: column;
+			justify-content: flex-start;
+			align-items: stretch;
+			overflow-y: auto;
+			gap: 1em;
+		}
+			.lightbox-overlay.has-panel .lightbox-figure { flex: none; height: auto; width: 100%; }
+			.lightbox-overlay.has-panel .lightbox-img { max-height: 65vh; }
+			.lightbox-overlay.has-panel .lightbox-panel { flex: none; max-width: none; max-height: none; overflow: visible; }
+			.lightbox-overlay.has-panel button { position: fixed; }
+	}
