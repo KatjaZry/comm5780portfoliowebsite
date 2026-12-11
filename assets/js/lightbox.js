@@ -1,6 +1,7 @@
 /*
 	Lightbox: click an <a class="lightbox" href="big-image"> to view the image enlarged.
 	Links that share a data-group can be browsed with the arrows (or ← / → keys).
+	A link with data-type="video" (href to an .mp4) opens as a video with controls.
 	Close with the × button, a click on the dark background, or Esc.
 	If the link's <figure> contains a <div class="lightbox-translation" hidden>,
 	its content is shown in a panel next to the enlarged image.
@@ -19,6 +20,7 @@
 	box.innerHTML =
 		'<figure class="lightbox-figure">' +
 			'<img class="lightbox-img" alt="" />' +
+			'<video class="lightbox-video" controls playsinline loop></video>' +
 			'<figcaption class="lightbox-caption"></figcaption>' +
 		'</figure>' +
 		'<aside class="lightbox-panel" aria-label="English translation"></aside>' +
@@ -28,6 +30,7 @@
 	document.body.appendChild(box);
 
 	var img = box.querySelector('.lightbox-img'),
+		video = box.querySelector('.lightbox-video'),
 		caption = box.querySelector('.lightbox-caption'),
 		panel = box.querySelector('.lightbox-panel'),
 		btnClose = box.querySelector('.lightbox-close'),
@@ -41,8 +44,21 @@
 			thumb = link.querySelector('img'),
 			fig = link.closest('figure'),
 			cap = fig ? fig.querySelector('figcaption') : null;
-		img.src = link.getAttribute('href');
-		img.alt = thumb ? thumb.alt : '';
+		var isVideo = link.getAttribute('data-type') === 'video';
+		box.classList.toggle('is-video', isVideo);
+		if (isVideo) {
+			img.removeAttribute('src');
+			video.src = link.getAttribute('href');
+			video.setAttribute('aria-label', link.getAttribute('aria-label') || '');
+			video.muted = false;
+			var p = video.play();
+			if (p && p.catch) p.catch(function() {});
+		} else {
+			video.pause();
+			video.removeAttribute('src');
+			img.src = link.getAttribute('href');
+			img.alt = thumb ? thumb.alt : '';
+		}
 		caption.textContent = cap ? cap.textContent : '';
 		var tr = fig ? fig.querySelector('.lightbox-translation') : null;
 		panel.innerHTML = tr ? '<h4>English translation</h4>' + tr.innerHTML : '';
@@ -68,6 +84,9 @@
 		box.classList.remove('is-open');
 		document.documentElement.classList.remove('lightbox-lock');
 		img.removeAttribute('src');
+		video.pause();
+		video.removeAttribute('src');
+		video.load();
 		if (lastFocus) lastFocus.focus();
 	}
 
